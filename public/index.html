@@ -1,0 +1,502 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="rgb">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SURAJ // CYBER.EXPERT — Live Linux &amp; Red Team Portfolio</title>
+  <link rel="stylesheet" href="/style.css?v=cyber8" />
+</head>
+<body>
+  <div class="bg-grid"></div>
+
+  <header class="navbar">
+    <div class="brand">
+      <span class="pulse-dot" id="health-dot"></span>
+      <span>SURAJ<span class="accent">//CYBER.EXPERT</span></span>
+      <span class="health-pill" id="health-pill">CONNECTING...</span>
+      <span class="ws-pill" id="ws-pill">HTTP</span>
+      <span class="rtt-pill" id="rtt-pill">RTT --ms</span>
+    </div>
+    <nav class="nav-links">
+      <a href="#screen">Screen</a>
+      <a href="#telemetry">Telemetry</a>
+      <a href="#threats">Threats</a>
+      <a href="#about">Profile</a>
+      <a href="#shell">Shell</a>
+      <a href="#builds">Repos</a>
+      <a href="#contact">Dispatch</a>
+    </nav>
+    <div class="theme-switcher" title="Switch RGB Mode">
+      <button class="audio-btn" id="btn-audio" type="button">AUDIO OFF</button>
+      <button class="theme-btn active" data-set-theme="rgb">RGB</button>
+      <button class="theme-btn" data-set-theme="cyan">Cyan</button>
+      <button class="theme-btn" data-set-theme="magenta">Neon</button>
+      <button class="theme-btn" data-set-theme="emerald">Matrix</button>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- LIVE FULL-SCREEN LINUX STREAM -->
+    <section id="screen" class="section first-section">
+      <div class="section-head">
+        <div>
+          <div class="badge">DEFENSE: ACTIVE // LIVE X11 + XFCE OVER C++ WEBSOCKET BRIDGE</div>
+          <h1 class="page-title">Live Linux <span class="rgb-text">Screen Stream</span></h1>
+        </div>
+        <div class="screen-actions">
+          <button class="btn btn-primary" id="btn-fullscreen" type="button">Fullscreen Stream</button>
+          <a class="btn btn-ghost" href="/novnc/vnc.html?autoconnect=1&resize=scale&path=websockify&reconnect=1" target="_blank" rel="noopener">Dedicated Tab</a>
+          <button class="btn btn-ghost" id="btn-reload-vnc" type="button">Reconnect</button>
+        </div>
+      </div>
+
+      <div class="screen-shell rgb-card" id="vnc-wrapper">
+        <div class="screen-topbar">
+          <span class="dot red"></span>
+          <span class="dot yellow"></span>
+          <span class="dot green"></span>
+          <span class="term-title" id="screen-meta">DISPLAY :99 (1280x720) &bull; cyber@guava (view-only)</span>
+          <span class="viewer-pill" id="viewer-count">0 viewers</span>
+        </div>
+        <div class="vnc-frame-box">
+          <iframe
+            id="vnc-frame"
+            src="/novnc/vnc.html?autoconnect=1&resize=scale&path=websockify&reconnect=1&reconnect_delay=2000"
+            allow="fullscreen; clipboard-read; clipboard-write"
+            title="Live Linux Desktop Stream"></iframe>
+        </div>
+      </div>
+    </section>
+
+    <!-- REAL HEALTH & TELEMETRY -->
+    <section id="telemetry" class="section">
+      <div class="section-head">
+        <h2 class="section-title">Real-Time <span class="rgb-text">System Health &amp; Telemetry</span></h2>
+        <div class="inline-tools">
+          <span class="muted-meta" id="host-meta">Loading kernel &amp; CPU...</span>
+          <button class="btn btn-ghost btn-xs" id="btn-pause-telem" type="button">Pause Live</button>
+          <button class="btn btn-ghost btn-xs" id="btn-export-telem" type="button">Export JSON</button>
+        </div>
+      </div>
+
+      <div class="stats-grid">
+        <div class="stat-card rgb-border">
+          <div class="stat-top">
+            <span class="stat-label">CPU Usage</span>
+            <strong class="stat-big rgb-text" id="cpu-pct">0.0%</strong>
+          </div>
+          <div class="bar"><div class="fill" id="cpu-bar" style="width:0%"></div></div>
+          <canvas class="ecg-canvas" id="cpu-ecg" width="320" height="62"></canvas>
+          <div class="sub-list" id="core-list"></div>
+          <span class="stat-sub" id="cpu-sub">Load: --</span>
+        </div>
+
+        <div class="stat-card rgb-border">
+          <div class="stat-top">
+            <span class="stat-label">Memory (RAM)</span>
+            <strong class="stat-big rgb-text" id="ram-pct">0.0%</strong>
+          </div>
+          <div class="bar"><div class="fill" id="ram-bar" style="width:0%"></div></div>
+          <canvas class="ecg-canvas" id="ram-ecg" width="320" height="62"></canvas>
+          <span class="stat-sub" id="ram-sub">-- / -- MB</span>
+          <span class="stat-sub" id="swap-sub">Swap: --</span>
+        </div>
+
+        <div class="stat-card rgb-border">
+          <div class="stat-top">
+            <span class="stat-label">NVMe Disk (/)</span>
+            <strong class="stat-big rgb-text" id="disk-pct">0.0%</strong>
+          </div>
+          <div class="bar"><div class="fill" id="disk-bar" style="width:0%"></div></div>
+          <canvas class="ecg-canvas" id="disk-ecg" width="320" height="62"></canvas>
+          <span class="stat-sub" id="disk-sub">-- / -- GB</span>
+          <span class="stat-sub" id="disk-io">I/O: R 0 KB/s · W 0 KB/s</span>
+        </div>
+
+        <div class="stat-card rgb-border">
+          <div class="stat-top">
+            <span class="stat-label">Uptime &amp; Heartbeat</span>
+            <strong class="stat-big" id="sys-uptime">--</strong>
+          </div>
+          <canvas class="ecg-canvas" id="pulse-ecg" width="320" height="62"></canvas>
+          <span class="stat-sub" id="srv-sub">C++ Server Up: --</span>
+          <span class="stat-sub" id="req-sub">HTTP Requests: --</span>
+          <span class="stat-sub" id="sec-sub">403: 0 · 429 Blocks: 0</span>
+        </div>
+      </div>
+
+      <div class="two-col">
+        <div class="panel rgb-border">
+          <div class="panel-head-row">
+            <h3 class="panel-title">Live Network Interfaces</h3>
+            <span class="chip" id="tcp-live-chip">TCP Estab: -- · 0 seg/s</span>
+          </div>
+          <div id="net-list" class="net-list">Loading interfaces...</div>
+          <h3 class="panel-title mt-1">Open TCP Listening Ports</h3>
+          <div id="ports-list" class="chips-wrap"></div>
+        </div>
+
+        <div class="panel rgb-border">
+          <h3 class="panel-title">Core Services Health</h3>
+          <div id="services-list" class="services-grid"></div>
+          <h3 class="panel-title mt-1">Hardware &amp; OS Summary</h3>
+          <div class="kv-list" id="hw-summary">Loading...</div>
+        </div>
+      </div>
+
+      <div class="panel rgb-border mt-1" id="uptime-panel">
+        <div class="panel-head-row">
+          <div>
+            <h3 class="panel-title">Live UptimeRobot SLA &amp; Global Latency</h3>
+            <div class="muted-meta" id="uptime-meta">Fetching monitor metrics...</div>
+          </div>
+          <span class="svc-pill up" id="uptime-pill">CHECKING...</span>
+        </div>
+        <div class="sla-grid" id="uptime-sla-grid"></div>
+        <div class="spark-wrap">
+          <span class="stat-label">Recent Global Probe Latency (ms)</span>
+          <div class="sparkline" id="uptime-sparkline"></div>
+        </div>
+        <div class="uptime-logs" id="uptime-logs"></div>
+      </div>
+
+      <div class="panel rgb-border mt-1 threat-box" id="threats">
+        <div class="panel-head-row">
+          <div>
+            <div class="badge">// LIVE PERIMETER DEFENSE</div>
+            <h3 class="panel-title">Threat Interception Matrix <span class="rtt-bars" id="rtt-bars" title="Live RTT Latency Samples"></span></h3>
+          </div>
+          <span class="svc-pill up" id="threat-total-pill">0 INTERCEPTED</span>
+        </div>
+        <div class="threat-feed mt-1" id="threat-feed">
+          <div class="muted-meta">Listening for real 403 / 404 / 408 / 414 / 429 perimeter events...</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- REAL LIVE PROCESSES -->
+    <section id="processes" class="section">
+      <div class="section-head">
+        <h2 class="section-title">What's Running Right Now <span class="rgb-text">(Live /proc)</span></h2>
+        <div class="inline-tools">
+          <span class="muted-meta" id="procs-total">Total processes: --</span>
+          <input class="mini-input" id="proc-filter" type="search" placeholder="Filter tasks (e.g. python, vnc)..." autocomplete="off" />
+        </div>
+      </div>
+      <div class="panel rgb-border table-wrap">
+        <table class="proc-table">
+          <thead>
+            <tr>
+              <th>PID</th>
+              <th>Process</th>
+              <th>State</th>
+              <th>Threads</th>
+              <th>Memory (RSS)</th>
+            </tr>
+          </thead>
+          <tbody id="proc-tbody">
+            <tr><td colspan="5">Loading processes...</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- SURAJ // CYBER EXPERT PORTFOLIO -->
+    <section id="about" class="section">
+      <div class="section-head">
+        <div>
+          <div class="badge">THREAT ASSESSMENT: OFFENSIVE RED-TEAM // SECURITY CLEARANCE: LEVEL 5</div>
+          <h2 class="section-title">SURAJ // <span class="rgb-text">CYBER EXPERT</span></h2>
+        </div>
+        <span class="muted-meta">RED TEAM LEVEL-5 // AGE: 18</span>
+      </div>
+
+      <div class="hero rgb-card">
+        <div class="hero-content">
+          <p class="subtitle">ROOT@GOURAV:~# Linux Kernel Sandboxing Architect (cyberroot)</p>
+          <p class="bio">
+            18-year-old ethical hacker, systems security researcher, and offensive exploit specialist.
+            Specializing in Web Application Penetration Testing (OWASP Top 10), Linux kernel sandboxing
+            (author of <code>cyberroot</code>), low-level network reconnaissance, and engineering zero-trust
+            military-grade cryptographic architectures.
+          </p>
+          <div class="social-row">
+            <a class="btn btn-primary" href="https://t.me/Cyberexpert_2512" target="_blank" rel="noopener">Telegram (@Cyberexpert_2512)</a>
+            <a class="btn btn-ghost" href="https://www.instagram.com/_surrr4j/" target="_blank" rel="noopener">Instagram (@_surrr4j)</a>
+            <a class="btn btn-ghost" href="https://github.com/cyberdrivepro" target="_blank" rel="noopener">GitHub (@cyberdrivepro)</a>
+            <button class="btn btn-ghost" id="btn-copy-mail" type="button">Copy Encrypted Mail</button>
+            <button class="btn btn-ghost" id="btn-ping-node" type="button">Ping Node RTT</button>
+          </div>
+          <div class="readiness-row">
+            <span class="chip">PENETRATION READINESS: 99.8%</span>
+            <span class="chip">ZERO-DAY DEFENSE SHIELD: 100%</span>
+            <span class="chip">SANDBOX INTEGRITY: SECURE</span>
+            <span class="chip">AES-GCM / RFC-7519 HARDENED</span>
+          </div>
+        </div>
+
+        <div class="hero-right">
+          <div class="holo-card">
+            <div class="holo-head">
+              <span class="holo-title">3D HOLOGRAM CORE // DRAG TO ROTATE</span>
+              <div class="holo-btns">
+                <button class="holo-btn active" data-holo-mode="core" type="button">Core</button>
+                <button class="holo-btn" data-holo-mode="torus" type="button">Torus Knot</button>
+                <button class="holo-btn" data-holo-mode="matrix" type="button">Matrix</button>
+              </div>
+            </div>
+            <canvas id="holo-canvas" width="360" height="195"></canvas>
+          </div>
+          <div class="kpi-grid">
+            <div class="kpi-box">
+              <strong class="rgb-text">18 Y/O</strong>
+              <span>Operative Age // Red Team</span>
+            </div>
+            <div class="kpi-box">
+              <strong class="rgb-text">cyberroot</strong>
+              <span>Linux Sandbox Kernel</span>
+            </div>
+            <div class="kpi-box">
+              <strong class="rgb-text">AES-256</strong>
+              <span>Military Cryptography</span>
+            </div>
+            <div class="kpi-box">
+              <strong class="rgb-text">13+ REPOS</strong>
+              <span>Verified Security Tools</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TACTICAL COMMAND SHELL + LIVE AES-256 PLAYGROUND -->
+    <section id="shell" class="section">
+      <div class="two-col">
+        <div class="panel rgb-border terminal-panel">
+          <div class="panel-head-row">
+            <div>
+              <div class="badge">// LIVE READ-ONLY KERNEL SHELL</div>
+              <h3 class="panel-title">Tactical Command Shell</h3>
+            </div>
+            <span class="svc-pill up">LIVE /api/shell</span>
+          </div>
+          <div class="term-sub">cyber@guava:~$ (Real C++17 /proc &amp; sysinfo read-only queries)</div>
+          <pre class="term-log" id="tactical-log">====================================================================
+ * SURAJ // GUAVA LIVE KERNEL SHELL (Zero-Exec Read-Only)
+ * Type 'help' or click quick commands below for real Linux data.
+====================================================================</pre>
+          <div class="chips-wrap term-chips">
+            <button class="cmd-chip" data-cmd="whoami" type="button">whoami</button>
+            <button class="cmd-chip" data-cmd="uname -a" type="button">uname -a</button>
+            <button class="cmd-chip" data-cmd="uptime" type="button">uptime</button>
+            <button class="cmd-chip" data-cmd="free -m" type="button">free -m</button>
+            <button class="cmd-chip" data-cmd="df -h" type="button">df -h</button>
+            <button class="cmd-chip" data-cmd="top" type="button">top</button>
+            <button class="cmd-chip" data-cmd="ss -tuln" type="button">ss -tuln</button>
+            <button class="cmd-chip" data-cmd="cat /proc/cpuinfo" type="button">cpuinfo</button>
+            <button class="cmd-chip" data-cmd="help" type="button">help</button>
+            <button class="cmd-chip" data-cmd="clear" type="button">clear</button>
+          </div>
+          <form class="term-form" id="tactical-form">
+            <span class="term-prompt">cyber@guava:~$</span>
+            <input type="text" id="tactical-input" placeholder="Enter command (uptime, free -m, top, ss -tuln)..." autocomplete="off" />
+            <button class="btn btn-primary btn-sm" type="submit">Run</button>
+          </form>
+        </div>
+
+        <div class="panel rgb-border">
+          <div class="badge">// CRYPTOGRAPHIC PLAYGROUND</div>
+          <h3 class="panel-title">Live AES-256-GCM Vault Simulation</h3>
+          <p class="bio-sm">
+            Test a real browser-native AES-256-GCM + PBKDF2 pipeline. Enter any plain payload and security key
+            to generate encrypted ciphertext and SHA-256 hash.
+          </p>
+          <div class="crypto-form">
+            <label class="field-lbl">Plaintext Payload
+              <input type="text" id="aes-plain" value="ZERO-TRUST PAYLOAD // LEVEL-5 CLEARANCE" />
+            </label>
+            <label class="field-lbl">Security Key
+              <input type="text" id="aes-key" value="cyberroot-master-key-2026" />
+            </label>
+            <div class="social-row" style="margin-top:0.2rem;">
+              <button class="btn btn-primary" id="btn-aes-encrypt" type="button">ENCRYPT (AES-256-GCM)</button>
+              <button class="btn btn-ghost" id="btn-aes-decrypt" type="button">DECRYPT</button>
+              <button class="btn btn-ghost btn-sm" id="btn-aes-copy" type="button">Copy</button>
+            </div>
+            <div class="crypto-out">
+              <span class="stat-label">CIPHERTEXT / PLAINTEXT OUTPUT</span>
+              <code id="aes-output">gAAAAABmX8a... (Click ENCRYPT or paste gAAAA... and click DECRYPT)</code>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SYSTEM ARSENAL -->
+    <section id="arsenal" class="section">
+      <div class="section-head">
+        <div>
+          <div class="badge">// SYSTEM ARSENAL</div>
+          <h2 class="section-title">Offensive &amp; <span class="rgb-text">Defensive Matrix</span></h2>
+        </div>
+      </div>
+
+      <div class="arsenal-grid">
+        <article class="panel rgb-border">
+          <h3 class="panel-title">Offensive Security &amp; Red Teaming</h3>
+          <p class="bio-sm">
+            Hands-on vulnerability exploitation, threat simulation, and web application security auditing.
+            Applying OWASP Top 10 vectors, authenticated API stress testing, network reconnaissance, and payload crafting.
+          </p>
+          <div class="chips-wrap mt-1">
+            <span class="chip">OWASP Top 10</span>
+            <span class="chip">Burp Suite Professional</span>
+            <span class="chip">Nmap Enumeration</span>
+            <span class="chip">Wireshark Packet Analysis</span>
+            <span class="chip">Metasploit</span>
+            <span class="chip">Exploit PoC Development</span>
+          </div>
+        </article>
+
+        <article class="panel rgb-border">
+          <h3 class="panel-title">Kernel Sandboxing</h3>
+          <p class="bio-sm">
+            Pioneering rootless virtualization and PRoot containment via <code>cyberroot</code>.
+            Running isolated Linux filesystems without root access.
+          </p>
+          <div class="chips-wrap mt-1">
+            <span class="chip">Rootless Containers</span>
+            <span class="chip">PRoot Virtualization</span>
+            <span class="chip">Linux Namespaces</span>
+          </div>
+        </article>
+
+        <article class="panel rgb-border">
+          <h3 class="panel-title">Automation &amp; Scripting</h3>
+          <p class="bio-sm">
+            Building high-throughput asynchronous security tooling, reconnaissance bots, and custom Python 3 microservices.
+          </p>
+          <div class="chips-wrap mt-1">
+            <span class="chip">Python 3 (FastAPI/Flask)</span>
+            <span class="chip">Bash Shell Scripting</span>
+            <span class="chip">JavaScript ES6+</span>
+            <span class="chip">Docker Containerization</span>
+          </div>
+        </article>
+
+        <article class="panel rgb-border">
+          <h3 class="panel-title">Defensive Engineering &amp; Vaults</h3>
+          <p class="bio-sm">
+            Zero-Trust perimeters, PBKDF2 key derivations, Fernet AES-256 token encryptions, and hardened SSH mesh tunnels
+            protecting against data leaks.
+          </p>
+          <div class="chips-wrap mt-1">
+            <span class="chip">Fernet AES-256</span>
+            <span class="chip">PBKDF2 Hashing</span>
+            <span class="chip">Zero-Trust Architecture</span>
+            <span class="chip">SSH Tunnel Hardening</span>
+            <span class="chip">Intrusion Prevention</span>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- VERIFIED CODEBASES -->
+    <section id="builds" class="section">
+      <div class="section-head">
+        <div>
+          <div class="badge">// VERIFIED CODEBASES</div>
+          <h2 class="section-title">Featured <span class="rgb-text">Production Builds</span></h2>
+        </div>
+        <a class="btn btn-ghost" href="https://github.com/cyberdrivepro" target="_blank" rel="noopener">All GitHub Repos &rarr;</a>
+      </div>
+
+      <div class="cards-grid">
+        <article class="project-card rgb-border">
+          <span class="tag">SYSTEMS RUNTIME</span>
+          <h3>cyberroot</h3>
+          <p>Advanced Rootless Linux Runtime &amp; PRoot-Class Sandbox Replacement engineered to execute isolated Linux environments on restricted cloud hosts without root privileges.</p>
+          <a class="repo-link" href="https://github.com/cyberdrivepro/cyberroot" target="_blank" rel="noopener">Inspect Repository &rarr;</a>
+        </article>
+
+        <article class="project-card rgb-border">
+          <span class="tag">AI SECURITY</span>
+          <h3>SleepGuard-AI</h3>
+          <p>Real-time AI-based browser threat monitor and client protection agent designed to shield sessions from unauthorized script injection and credential theft.</p>
+          <a class="repo-link" href="https://github.com/cyberdrivepro/SleepGuard-AI-Browser-Protector" target="_blank" rel="noopener">Inspect Repository &rarr;</a>
+        </article>
+
+        <article class="project-card rgb-border">
+          <span class="tag">INFRASTRUCTURE</span>
+          <h3>cybervps-space-station</h3>
+          <p>Automated remote Linux workstation orchestrator and cloud VPS provisioning suite with multi-node SSH tunneling and session recovery.</p>
+          <a class="repo-link" href="https://github.com/cyberdrivepro/cybervps-space-station" target="_blank" rel="noopener">Inspect Repository &rarr;</a>
+        </article>
+
+        <article class="project-card rgb-border">
+          <span class="tag">CRYPTOGRAPHY</span>
+          <h3>cybercalling-hub</h3>
+          <p>Multi-account enterprise calling platform fortified with military-grade AES-256 encrypted credential vault and synchronized live webhook security.</p>
+          <a class="repo-link" href="https://github.com/cyberdrivepro/cybercalling-hub" target="_blank" rel="noopener">Inspect Repository &rarr;</a>
+        </article>
+      </div>
+
+      <div class="panel rgb-border mt-1" id="github-live-panel">
+        <div class="panel-head-row">
+          <div>
+            <h3 class="panel-title">Live GitHub Telemetry (@cyberdrivepro)</h3>
+            <div class="muted-meta" id="gh-meta">Fetching GitHub API feed...</div>
+          </div>
+          <div class="chips-wrap" id="gh-kpis"></div>
+        </div>
+        <div class="gh-repos-grid mt-1" id="gh-top-repos"></div>
+      </div>
+    </section>
+
+    <!-- ENCRYPTED DISPATCH -->
+    <section id="contact" class="section">
+      <div class="panel rgb-card dispatch-card">
+        <div class="badge">// ENCRYPTED DISPATCH</div>
+        <h2 class="section-title">Initiate <span class="rgb-text">Encrypted Transmission</span></h2>
+        <p class="bio">
+          Open for freelance penetration testing, vulnerability assessments, security architecture contracting,
+          and exploit research collaboration. Send a direct private message to Suraj's inbox below.
+        </p>
+
+        <form class="dispatch-form" id="contact-form">
+          <div class="two-col-tight">
+            <label class="field-lbl">Your Name / Handle
+              <input type="text" id="c-sender" maxlength="90" required placeholder="e.g. Alex / @alex" />
+            </label>
+            <label class="field-lbl">Reply Contact (Telegram / Email)
+              <input type="text" id="c-contact" maxlength="140" placeholder="e.g. @handle or email@domain.com" />
+            </label>
+          </div>
+          <label class="field-lbl mt-1">Message Payload
+            <textarea id="c-message" rows="3" maxlength="1900" required placeholder="Write your inquiry or mission details..."></textarea>
+          </label>
+          <div class="dispatch-actions">
+            <button class="btn btn-primary" type="submit" id="btn-send-dispatch">Transmit to Private Inbox</button>
+            <span class="muted-meta" id="contact-status"></span>
+          </div>
+        </form>
+
+        <div class="social-row">
+          <a class="btn btn-ghost" href="https://t.me/Cyberexpert_2512" target="_blank" rel="noopener">Telegram (@Cyberexpert_2512)</a>
+          <a class="btn btn-ghost" href="https://www.instagram.com/_surrr4j/" target="_blank" rel="noopener">Instagram (@_surrr4j)</a>
+          <a class="btn btn-ghost" href="mailto:surajexpert1325@gmail.com">surajexpert1325@gmail.com</a>
+        </div>
+        <div class="muted-meta mt-1">CHANNEL VERIFIED // ZERO-TRUST HANDSHAKE ACTIVE</div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <p>&copy; 2026 Suraj (Cyber Expert) // Age: 18 // Level-5 Red Team Operative &bull; Live C++17 Node: <span class="rgb-text">guava</span> &bull; <span id="clock">--:--:--</span></p>
+  </footer>
+
+  <button class="btn-top" id="btn-top" type="button" title="Back to top">&uarr; TOP</button>
+
+  <script src="/app.js?v=cyber9"></script>
+</body>
+</html>

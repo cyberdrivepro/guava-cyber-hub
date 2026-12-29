@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="robots" content="noindex, nofollow" />
+  <title>BLACK VAULT // Multi-File &amp; Video Upload</title>
+  <link rel="stylesheet" href="/vault/vault.css?v=v2" />
+</head>
+<body>
+  <header class="vault-nav">
+    <div class="vault-brand">
+      <span class="vault-dot"></span>
+      <span>VAULT<span class="gold">UPLOAD</span></span>
+      <span class="vault-badge">PRIVATE 40M SPACE</span>
+    </div>
+
+    <div class="timer-box" id="timer-box">
+      <span class="timer-label">SESSION EXPIRES IN</span>
+      <strong class="timer-value" id="timer-display">40:00</strong>
+      <div class="timer-track"><div class="timer-fill" id="timer-fill"></div></div>
+    </div>
+
+    <div class="vault-actions">
+      <div class="vault-tabs">
+        <a class="vtab" href="/vault/">Vault Hub</a>
+        <a class="vtab active" href="/vault/upload">Upload</a>
+        <a class="vtab" href="/vault/ops">Black Ops</a>
+        <a class="vtab" href="/vault/ghost">Ghost Drop</a>
+        <a class="vtab" href="/vault/control">Control Panel</a>
+      </div>
+      <button class="vbtn vbtn-danger" id="btn-vault-exit" type="button">Destroy Session</button>
+    </div>
+  </header>
+
+  <main class="vault-container narrow">
+    <div class="vcard">
+      <div class="vcard-head">
+        <span>UPLOAD VIDEOS OR PRIVATE FILES (MULTI-FILE QUEUE)</span>
+        <span class="muted">Videos + Images + PDF + ZIP + Code (max 2 GB each)</span>
+      </div>
+      <div class="upload-body">
+        <div class="dropzone" id="dropzone">
+          <h2>Drop Multiple Videos / Files Here or Click to Choose</h2>
+          <p>Videos appear in the Pro Player; documents, archives &amp; images go to the Private File Vault.</p>
+          <input type="file" id="file-input" multiple hidden />
+        </div>
+
+        <div class="progress-box" id="progress-box">
+          <div style="display:flex;justify-content:space-between;font-size:0.84rem;">
+            <span id="upload-filename">file</span>
+            <strong class="gold" id="upload-pct">0%</strong>
+          </div>
+          <div class="progress-track"><div class="progress-fill" id="progress-fill"></div></div>
+          <span class="muted" id="upload-bytes">0 / 0 MB</span>
+        </div>
+
+        <div class="upload-msg" id="upload-msg"></div>
+      </div>
+    </div>
+  </main>
+
+  <script src="/vault/upload.js?v=v3"></script>
+</body>
+</html>

@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="robots" content="noindex, nofollow" />
+  <title>BLACK VAULT // Pro Media, Files &amp; Encrypted Inbox</title>
+  <link rel="stylesheet" href="/vault/vault.css?v=v3" />
+</head>
+<body>
+  <header class="vault-nav">
+    <div class="vault-brand">
+      <span class="vault-dot"></span>
+      <span>BLACK<span class="gold">VAULT</span></span>
+      <span class="vault-badge">PRIVATE 40M SPACE</span>
+    </div>
+
+    <div class="timer-box" id="timer-box">
+      <span class="timer-label">SESSION EXPIRES IN</span>
+      <strong class="timer-value" id="timer-display">40:00</strong>
+      <div class="timer-track"><div class="timer-fill" id="timer-fill"></div></div>
+      <button class="vbtn vbtn-ghost vbtn-xs" id="btn-vault-extend" type="button" title="Reset 40m session">+40m</button>
+    </div>
+
+    <div class="vault-actions">
+      <div class="vault-tabs">
+        <a class="vtab active" href="/vault/">Vault Hub</a>
+        <a class="vtab" href="/vault/upload">Upload</a>
+        <a class="vtab" href="/vault/ops">Black Ops</a>
+        <a class="vtab" href="/vault/ghost">Ghost Drop</a>
+        <a class="vtab" href="/vault/control">Control Panel</a>
+      </div>
+      <button class="vbtn vbtn-danger" id="btn-vault-exit" type="button">Destroy Session</button>
+    </div>
+  </header>
+
+  <main class="vault-container">
+    <section class="vault-grid">
+      <!-- LEFT: PRO VIDEO PLAYER + ALL-FILE VAULT -->
+      <div class="left-col">
+        <div class="vcard player-panel">
+          <div class="vcard-head">
+            <span>PRO VIDEO PLAYER <small class="muted">(Space / &larr;&rarr; / F)</small></span>
+            <div class="speed-row">
+              <button class="vbtn vbtn-ghost vbtn-xs speed-btn" data-speed="0.75" type="button">0.75x</button>
+              <button class="vbtn vbtn-gold vbtn-xs speed-btn active" data-speed="1" type="button">1x</button>
+              <button class="vbtn vbtn-ghost vbtn-xs speed-btn" data-speed="1.25" type="button">1.25x</button>
+              <button class="vbtn vbtn-ghost vbtn-xs speed-btn" data-speed="1.5" type="button">1.5x</button>
+              <button class="vbtn vbtn-ghost vbtn-xs speed-btn" data-speed="2" type="button">2x</button>
+              <button class="vbtn vbtn-gold vbtn-xs" id="btn-autonext" type="button">Auto-Next: ON</button>
+              <button class="vbtn vbtn-ghost vbtn-xs" id="btn-pip" type="button">PiP</button>
+            </div>
+          </div>
+          <div class="player-wrap">
+            <video id="vault-video" controls playsinline preload="metadata"></video>
+            <div class="player-empty" id="player-empty">
+              No video selected. Choose a video below or upload on <a href="/vault/upload">Upload Page</a>.
+            </div>
+          </div>
+          <div class="now-bar">
+            <span class="gold" id="now-playing">Select a video</span>
+            <a class="vbtn vbtn-ghost vbtn-xs" id="btn-dl-current" style="display:none;" download>Download</a>
+          </div>
+          <div class="playlist-wrap">
+            <div class="playlist-head">
+              <span>VAULT VIDEOS (<span id="video-count">0</span>)</span>
+              <button class="vbtn vbtn-ghost vbtn-sm" id="btn-refresh-videos" type="button">Refresh</button>
+            </div>
+            <input class="vault-search" id="video-filter" type="search" placeholder="Search videos..." autocomplete="off" style="margin-bottom:0.55rem;" />
+            <div id="video-list" class="video-list">Loading videos...</div>
+          </div>
+        </div>
+
+        <!-- PRIVATE FILES VAULT -->
+        <div class="vcard">
+          <div class="vcard-head">
+            <span>PRIVATE FILE VAULT (<span id="file-count">0</span>)</span>
+            <button class="vbtn vbtn-ghost vbtn-sm" id="btn-refresh-files" type="button">Refresh</button>
+          </div>
+          <div class="playlist-wrap">
+            <input class="vault-search" id="file-filter" type="search" placeholder="Search files..." autocomplete="off" style="margin-bottom:0.55rem;" />
+            <div id="file-list" class="video-list">Loading files...</div>
+          </div>
+          <div id="img-preview-box" class="img-preview-box" style="display:none;">
+            <div class="playlist-head">
+              <span id="img-preview-name">Preview</span>
+              <button class="vbtn vbtn-ghost vbtn-xs" id="btn-close-preview" type="button">Close</button>
+            </div>
+            <img id="img-preview" alt="Preview" style="display:none;" />
+            <pre id="text-preview" class="msg-body" style="display:none;max-height:320px;overflow:auto;background:#08090d;padding:0.75rem;border-radius:8px;border:1px solid rgba(255,255,255,0.1);"></pre>
+            <iframe id="pdf-preview" style="display:none;width:100%;height:380px;border:0;border-radius:8px;background:#111;"></iframe>
+          </div>
+        </div>
+      </div>
+
+      <!-- RIGHT: TIMESTAMPED MESSAGES + BURN NOTES + VISITOR DISPATCH INBOX -->
+      <div class="side-col">
+        <div class="vcard">
+          <div class="vcard-head">
+            <span>PRIVATE MESSAGES &amp; BURN NOTES</span>
+            <span class="muted" id="msg-status">SQLite</span>
+          </div>
+          <div class="compose-box">
+            <textarea id="msg-input" rows="3" placeholder="Write a private note or create a 1-time burn-after-reading link..."></textarea>
+            <div class="notes-bar">
+              <button class="vbtn vbtn-gold" id="btn-post-msg" type="button">Save Note</button>
+              <button class="vbtn vbtn-danger" id="btn-make-burn" type="button">1-Time Burn Link</button>
+            </div>
+            <div class="burn-out" id="burn-out" style="display:none;"></div>
+            <input class="vault-search" id="msg-filter" type="search" placeholder="Search private notes..." autocomplete="off" />
+          </div>
+          <div id="messages-list" class="timeline-list">Loading messages...</div>
+        </div>
+
+        <div class="vcard">
+          <div class="vcard-head">
+            <span>PUBLIC DISPATCH INBOX (<span id="inbox-count">0</span>)</span>
+            <button class="vbtn vbtn-ghost vbtn-sm" id="btn-refresh-inbox" type="button">Refresh</button>
+          </div>
+          <div class="search-pad"><input class="vault-search" id="inbox-filter" type="search" placeholder="Filter inbox by sender or text..." autocomplete="off" /></div>
+          <div id="inbox-list" class="timeline-list">Loading inbox...</div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script src="/vault/vault.js?v=v7"></script>
+</body>
+</html>

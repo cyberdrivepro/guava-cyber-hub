@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="robots" content="noindex, nofollow" />
+  <title>BLACK OPS // Persistent Threat Audit &amp; Node Control</title>
+  <link rel="stylesheet" href="/vault/vault.css?v=v2" />
+</head>
+<body>
+  <header class="vault-nav">
+    <div class="vault-brand">
+      <span class="vault-dot"></span>
+      <span>BLACK<span class="gold">OPS</span></span>
+      <span class="vault-badge">STEALTH AUDIT ROOM</span>
+    </div>
+
+    <div class="timer-box" id="timer-box">
+      <span class="timer-label">SESSION EXPIRES IN</span>
+      <strong class="timer-value" id="timer-display">40:00</strong>
+      <div class="timer-track"><div class="timer-fill" id="timer-fill"></div></div>
+    </div>
+
+    <div class="vault-actions">
+      <div class="vault-tabs">
+        <a class="vtab" href="/vault/">Vault Hub</a>
+        <a class="vtab" href="/vault/upload">Upload</a>
+        <a class="vtab active" href="/vault/ops">Black Ops</a>
+        <a class="vtab" href="/vault/ghost">Ghost Drop</a>
+        <a class="vtab" href="/vault/control">Control Panel</a>
+      </div>
+      <button class="vbtn vbtn-danger" id="btn-vault-exit" type="button">Destroy Session</button>
+    </div>
+  </header>
+
+  <main class="vault-container">
+    <section class="vault-grid">
+      <!-- LEFT: PERSISTENT THREAT AUDIT LOG -->
+      <div class="left-col">
+        <div class="vcard">
+          <div class="vcard-head">
+            <span>PERSISTENT THREAT AUDIT LOG (<span id="ops-threat-count">0</span>)</span>
+            <div style="display:flex;gap:0.4rem;">
+              <button class="vbtn vbtn-ghost vbtn-sm" id="btn-ops-refresh" type="button">Refresh</button>
+              <button class="vbtn vbtn-danger vbtn-sm" id="btn-ops-clear" type="button">Clear Log</button>
+            </div>
+          </div>
+          <div class="search-pad">
+            <input class="vault-search" id="ops-filter" type="search" placeholder="Filter by IP, path, HTTP code, or rule..." autocomplete="off" />
+          </div>
+          <div id="ops-threat-list" class="timeline-list" style="max-height:460px;">Loading persistent threat_log...</div>
+        </div>
+      </div>
+
+      <!-- RIGHT: NODE SNAPSHOT, JSON EXPORT & AES-256 ENCRYPT/DECRYPT -->
+      <div class="side-col">
+        <div class="vcard">
+          <div class="vcard-head">
+            <span>NODE TELEMETRY &amp; VAULT BACKUP</span>
+            <a class="vbtn vbtn-gold vbtn-sm" href="/api/vault/export">Export JSON Backup</a>
+          </div>
+          <div id="ops-node-stats" class="timeline-list">Loading node metrics...</div>
+        </div>
+
+        <div class="vcard">
+          <div class="vcard-head">
+            <span>AES-256-GCM CIPHER TOOL (ENCRYPT / DECRYPT)</span>
+            <span class="muted">PBKDF2-SHA256</span>
+          </div>
+          <div class="compose-box">
+            <input class="vault-search" id="ops-key" type="password" placeholder="Passphrase key..." />
+            <textarea id="ops-plain" rows="3" placeholder="Plaintext OR gAAAA... ciphertext to decrypt..."></textarea>
+            <div class="notes-bar">
+              <button class="vbtn vbtn-gold" id="btn-ops-enc" type="button">Encrypt</button>
+              <button class="vbtn vbtn-ghost" id="btn-ops-dec" type="button">Decrypt</button>
+              <button class="vbtn vbtn-ghost" id="btn-ops-copy" type="button">Copy Output</button>
+            </div>
+            <pre class="msg-body" id="ops-crypto-out" style="background:#08090d;padding:0.75rem;border-radius:8px;border:1px solid rgba(255,255,255,0.1);min-height:56px;">Ready.</pre>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script src="/vault/ops.js?v=v3"></script>
+</body>
+</html>

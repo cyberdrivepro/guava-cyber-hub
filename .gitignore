@@ -1,0 +1,19 @@
+# Compiled binaries & runtime data
+server
+server.new
+*.o
+vault-data/
+apps-ota/
+metro-ota/
+*.db*
+
+# Secrets
+.portfolio-*-secret
+.env
+*.pem
+*.key
+
+# OS / Temp
+.DS_Store
+Thumbs.db
+__pycache__/

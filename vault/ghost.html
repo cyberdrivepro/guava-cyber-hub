@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="robots" content="noindex, nofollow" />
+  <title>GHOST DROP // 1-Time Burn-After-Reading Studio</title>
+  <link rel="stylesheet" href="/vault/vault.css?v=v2" />
+</head>
+<body>
+  <header class="vault-nav">
+    <div class="vault-brand">
+      <span class="vault-dot"></span>
+      <span>GHOST<span class="gold">DROP</span></span>
+      <span class="vault-badge">EPHEMERAL BURN STUDIO</span>
+    </div>
+
+    <div class="timer-box" id="timer-box">
+      <span class="timer-label">SESSION EXPIRES IN</span>
+      <strong class="timer-value" id="timer-display">40:00</strong>
+      <div class="timer-track"><div class="timer-fill" id="timer-fill"></div></div>
+    </div>
+
+    <div class="vault-actions">
+      <div class="vault-tabs">
+        <a class="vtab" href="/vault/">Vault Hub</a>
+        <a class="vtab" href="/vault/upload">Upload</a>
+        <a class="vtab" href="/vault/ops">Black Ops</a>
+        <a class="vtab active" href="/vault/ghost">Ghost Drop</a>
+        <a class="vtab" href="/vault/control">Control Panel</a>
+      </div>
+      <button class="vbtn vbtn-danger" id="btn-vault-exit" type="button">Destroy Session</button>
+    </div>
+  </header>
+
+  <main class="vault-container narrow">
+    <div class="vcard">
+      <div class="vcard-head">
+        <span>CREATE 1-TIME SELF-DESTRUCTING SECRET LINK (24H EXPIRY)</span>
+        <span class="muted">Zero-Read Persistence</span>
+      </div>
+      <div class="compose-box">
+        <textarea id="ghost-body" rows="5" placeholder="Write secret credentials, token, or private message... Destroyed instantly after the first open."></textarea>
+        <div class="notes-bar">
+          <button class="vbtn vbtn-danger" id="btn-ghost-create" type="button">Generate 1-Time Burn Link</button>
+          <span class="muted" id="ghost-status"></span>
+        </div>
+        <div class="burn-out" id="ghost-out" style="display:none;"></div>
+      </div>
+    </div>
+
+    <div class="vcard" style="margin-top:1.1rem;">
+      <div class="vcard-head">
+        <span>ACTIVE UNBURNED LINKS (<span id="burns-count">0</span>)</span>
+        <button class="vbtn vbtn-ghost vbtn-sm" id="btn-burns-refresh" type="button">Refresh</button>
+      </div>
+      <div id="burns-list" class="timeline-list">Loading active burn links...</div>
+    </div>
+  </main>
+
+  <script src="/vault/ghost.js?v=v2"></script>
+</body>
+</html>

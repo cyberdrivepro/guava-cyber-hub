@@ -1,0 +1,312 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="robots" content="noindex, nofollow" />
+  <title>CYBER CONTROL PANEL // Node Operations &amp; Security</title>
+  <link rel="stylesheet" href="/vault/vault.css?v=v8" />
+</head>
+<body>
+  <header class="vault-nav">
+    <div class="vault-brand">
+      <span class="vault-dot"></span>
+      <span>CYBER <span class="gold">CONTROL PANEL</span></span>
+      <span class="vault-badge">ROOT OPS</span>
+    </div>
+
+    <div class="timer-box" id="timer-box">
+      <span class="timer-label">SESSION EXPIRES IN</span>
+      <strong class="timer-value" id="timer-display">40:00</strong>
+      <div class="timer-track"><div class="timer-fill" id="timer-fill"></div></div>
+      <button class="vbtn vbtn-ghost vbtn-xs" id="btn-vault-extend" type="button">+40m</button>
+    </div>
+
+    <div class="vault-actions">
+      <div class="vault-tabs">
+        <a class="vtab" href="/vault/">Vault Hub</a>
+        <a class="vtab" href="/vault/upload">Upload</a>
+        <a class="vtab" href="/vault/ops">Black Ops</a>
+        <a class="vtab" href="/vault/ghost">Ghost Drop</a>
+        <a class="vtab" href="/vault/apps">Apps OTA</a>
+        <a class="vtab active" href="/vault/control">Control Panel</a>
+      </div>
+      <button class="vbtn vbtn-danger" id="btn-vault-exit" type="button">Destroy Session</button>
+    </div>
+  </header>
+
+  <main class="vault-container ctrl-main">
+    <!-- 1. CENTER WORKING VNC -->
+    <section class="vcard ctrl-vnc-card" id="vnc-deck">
+      <div class="vcard-head">
+        <div class="ctrl-vnc-title">
+          <span>LIVE INTERACTIVE VNC // DISPLAY :99 (5901)</span>
+          <span class="ctrl-pill live" id="ctrl-vnc-pill">CONNECTING...</span>
+          <span class="ctrl-pill locked hidden" id="ctrl-lock-pill">SCREEN LOCKED</span>
+        </div>
+        <div class="ctrl-vnc-tools">
+          <button class="vbtn vbtn-ghost vbtn-xs" id="btn-vnc-reconnect" type="button">Reconnect</button>
+          <button class="vbtn vbtn-gold vbtn-xs" id="btn-vnc-fullscreen" type="button">Fullscreen</button>
+          <a class="vbtn vbtn-ghost vbtn-xs" href="/novnc/vnc.html?autoconnect=1&amp;resize=scale&amp;path=websockify-admin&amp;reconnect=1" target="_blank" rel="noopener">Popout</a>
+        </div>
+      </div>
+
+      <div class="ctrl-vnc-box" id="ctrl-vnc-box">
+        <iframe
+          id="ctrl-vnc-frame"
+          src="/novnc/vnc.html?autoconnect=1&amp;resize=scale&amp;path=websockify-admin&amp;reconnect=1&amp;reconnect_delay=1500"
+          allow="fullscreen; clipboard-read; clipboard-write"
+          title="Cyber Control Interactive VNC"></iframe>
+        <div class="ctrl-vnc-offline hidden" id="ctrl-vnc-offline">
+          <div class="ctrl-offline-badge">VNC STREAM STOPPED</div>
+          <p class="muted">Live desktop X11/VNC service is paused. Press <strong>Start VNC</strong> below to boot it.</p>
+        </div>
+      </div>
+
+      <!-- 2. EXACTLY BELOW VNC: LARGE VNC CONTROL (START & STOP) -->
+      <div class="ctrl-vnc-control-bar">
+        <div class="ctrl-bar-label">VNC CONTROL</div>
+        <div class="ctrl-start-stop-row">
+          <button class="ctrl-big-btn ctrl-big-start" data-ctrl="start-vnc" type="button">
+            <span class="ctrl-btn-icon">&#9654;</span>
+            <span>START VNC</span>
+          </button>
+          <button class="ctrl-big-btn ctrl-big-stop" data-ctrl="stop-vnc" type="button">
+            <span class="ctrl-btn-icon">&#9632;</span>
+            <span>STOP VNC</span>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. SPACED 3x3 ACTION GRID (3 BUTTONS PER ROW ONLY) -->
+    <section class="ctrl-matrix-wrap" aria-label="Cyber Control Command Matrix">
+      <!-- ROW 1: 1 Cam | 2 Screenshot | 3 Live Cast -->
+      <div class="ctrl-grid-row">
+        <button class="ctrl-tile" data-panel="cam" type="button">
+          <span class="ctrl-tile-num">01</span>
+          <span class="ctrl-tile-title">Cam</span>
+          <span class="ctrl-tile-sub">Live Camera &amp; Snap</span>
+        </button>
+        <button class="ctrl-tile" data-ctrl="screenshot" type="button">
+          <span class="ctrl-tile-num">02</span>
+          <span class="ctrl-tile-title">Screenshot</span>
+          <span class="ctrl-tile-sub">Capture :99 Screen</span>
+        </button>
+        <button class="ctrl-tile" data-panel="live-cast" type="button">
+          <span class="ctrl-tile-num">03</span>
+          <span class="ctrl-tile-title">Live Cast</span>
+          <span class="ctrl-tile-sub">Stream &amp; Screen Cast</span>
+        </button>
+      </div>
+
+      <!-- ROW 2: 4 Note | 5 Voice Note | 6 Video Cast -->
+      <div class="ctrl-grid-row">
+        <button class="ctrl-tile" data-panel="note" type="button">
+          <span class="ctrl-tile-num">04</span>
+          <span class="ctrl-tile-title">Note</span>
+          <span class="ctrl-tile-sub">Encrypted Notes</span>
+        </button>
+        <button class="ctrl-tile" data-panel="voice-note" type="button">
+          <span class="ctrl-tile-num">05</span>
+          <span class="ctrl-tile-title">Voice Note</span>
+          <span class="ctrl-tile-sub">Mic Audio Recorder</span>
+        </button>
+        <button class="ctrl-tile" data-panel="video-cast" type="button">
+          <span class="ctrl-tile-num">06</span>
+          <span class="ctrl-tile-title">Video Cast</span>
+          <span class="ctrl-tile-sub">Record &amp; Play Clip</span>
+        </button>
+      </div>
+
+      <!-- ROW 3: 7 Lock Screen | 8 Shutdown | 9 Restart -->
+      <div class="ctrl-grid-row">
+        <button class="ctrl-tile ctrl-tile-warn" data-ctrl="lock-screen" id="btn-tile-lock" type="button">
+          <span class="ctrl-tile-num">07</span>
+          <span class="ctrl-tile-title">Lock Screen</span>
+          <span class="ctrl-tile-sub" id="lock-tile-sub">Lock :99 Display</span>
+        </button>
+        <button class="ctrl-tile ctrl-tile-danger" data-ctrl="shutdown" type="button">
+          <span class="ctrl-tile-num">08</span>
+          <span class="ctrl-tile-title">Shutdown</span>
+          <span class="ctrl-tile-sub">Power Off Guava</span>
+        </button>
+        <button class="ctrl-tile ctrl-tile-warn" data-ctrl="restart" type="button">
+          <span class="ctrl-tile-num">09</span>
+          <span class="ctrl-tile-title">Restart</span>
+          <span class="ctrl-tile-sub">Reboot Node</span>
+        </button>
+      </div>
+    </section>
+
+    <!-- 4. INTERACTIVE WORKBENCH (CAM / SCREENSHOT / LIVE CAST / NOTE / VOICE / VIDEO) -->
+    <section class="vcard ctrl-workbench" id="ctrl-workbench">
+      <div class="vcard-head">
+        <span id="wb-title">ACTION WORKBENCH // SCREENSHOTS &amp; CAPTURES</span>
+        <div style="display:flex;gap:0.5rem;align-items:center;flex-wrap:wrap;">
+          <button class="vbtn vbtn-ghost vbtn-xs hidden" id="btn-unlock-screen" type="button">Unlock Screen (:99)</button>
+          <span class="muted" id="ctrl-status">Ready</span>
+        </div>
+      </div>
+
+      <div class="compose-box">
+        <pre class="msg-body ctrl-console" id="ctrl-log">VNC Control &amp; 3x3 Matrix online. Choose any control above.</pre>
+
+        <!-- PANEL: SCREENSHOTS / GALLERY -->
+        <div class="wb-pane" id="pane-screenshots">
+          <div class="wb-pane-head">
+            <strong>Captured Screenshots &amp; Saved Snaps</strong>
+            <button class="vbtn vbtn-gold vbtn-xs" data-ctrl="screenshot" type="button">Capture Now</button>
+          </div>
+          <div id="wb-shot-preview" class="wb-preview"></div>
+          <div id="wb-shot-list" class="wb-media-grid"></div>
+        </div>
+
+        <!-- PANEL: CAM -->
+        <div class="wb-pane hidden" id="pane-cam">
+          <div class="wb-pane-head">
+            <strong>Camera Studio (Explicit Browser Permission)</strong>
+            <div style="display:flex;gap:0.45rem;flex-wrap:wrap;">
+              <button class="vbtn vbtn-gold vbtn-xs" id="btn-cam-enable" type="button">Enable Camera</button>
+              <button class="vbtn vbtn-ghost vbtn-xs hidden" id="btn-cam-flip" type="button">Flip Camera</button>
+              <button class="vbtn vbtn-gold vbtn-xs hidden" id="btn-cam-snap" type="button">Capture &amp; Save</button>
+              <button class="vbtn vbtn-danger vbtn-xs hidden" id="btn-cam-stop" type="button">Stop Cam</button>
+            </div>
+          </div>
+          <video id="cam-preview" class="wb-video hidden" autoplay playsinline muted></video>
+          <canvas id="cam-canvas" class="hidden"></canvas>
+          <div id="wb-cam-list" class="wb-media-grid"></div>
+        </div>
+
+        <!-- PANEL: LIVE CAST -->
+        <div class="wb-pane hidden" id="pane-live-cast">
+          <div class="wb-pane-head">
+            <strong>Live Cast Deck (X11 Desktop + Browser Screen Cast)</strong>
+            <div style="display:flex;gap:0.45rem;flex-wrap:wrap;">
+              <button class="vbtn vbtn-gold vbtn-xs" id="btn-cast-vnc-full" type="button">Fullscreen VNC</button>
+              <button class="vbtn vbtn-ghost vbtn-xs" id="btn-cast-screen" type="button">Start Browser Screen Cast</button>
+              <button class="vbtn vbtn-danger vbtn-xs hidden" id="btn-cast-stop" type="button">Stop Screen Cast</button>
+            </div>
+          </div>
+          <p class="muted" style="margin:0 0 0.6rem;">
+            Stream Guava's live X11 desktop (:99) fullscreen above or preview your own device screen with browser Screen Capture permission.
+          </p>
+          <video id="cast-preview" class="wb-video hidden" autoplay playsinline muted></video>
+        </div>
+
+        <!-- PANEL: NOTE -->
+        <div class="wb-pane hidden" id="pane-note">
+          <div class="wb-pane-head">
+            <strong>Persistent Control Notes (SQLite on Guava)</strong>
+            <button class="vbtn vbtn-ghost vbtn-xs" id="btn-note-refresh" type="button">Refresh Notes</button>
+          </div>
+          <textarea id="ctrl-note-input" placeholder="Write a note to save on guava..." style="min-height:92px;"></textarea>
+          <div style="display:flex;justify-content:flex-end;margin-top:0.55rem;">
+            <button class="vbtn vbtn-gold" id="btn-note-save" type="button">Save Note</button>
+          </div>
+          <div id="ctrl-notes-list" class="msg-list" style="margin-top:0.8rem;"></div>
+        </div>
+
+        <!-- PANEL: VOICE NOTE -->
+        <div class="wb-pane hidden" id="pane-voice-note">
+          <div class="wb-pane-head">
+            <strong>Voice Note Recorder (Explicit Mic Permission)</strong>
+            <div style="display:flex;gap:0.45rem;flex-wrap:wrap;align-items:center;">
+              <span class="muted" id="voice-rec-timer">00:00</span>
+              <button class="vbtn vbtn-gold vbtn-xs" id="btn-voice-start" type="button">Record Mic</button>
+              <button class="vbtn vbtn-danger vbtn-xs hidden" id="btn-voice-stop" type="button">Stop &amp; Save</button>
+            </div>
+          </div>
+          <div id="wb-voice-list" class="msg-list"></div>
+        </div>
+
+        <!-- PANEL: VIDEO CAST -->
+        <div class="wb-pane hidden" id="pane-video-cast">
+          <div class="wb-pane-head">
+            <strong>Video Cast Recorder &amp; Clip Player</strong>
+            <div style="display:flex;gap:0.45rem;flex-wrap:wrap;align-items:center;">
+              <span class="muted" id="vcast-rec-timer">00:00</span>
+              <button class="vbtn vbtn-gold vbtn-xs" id="btn-vcast-cam" type="button">Record Cam+Audio</button>
+              <button class="vbtn vbtn-ghost vbtn-xs" id="btn-vcast-screen" type="button">Record Screen Clip</button>
+              <button class="vbtn vbtn-danger vbtn-xs hidden" id="btn-vcast-stop" type="button">Stop &amp; Upload</button>
+            </div>
+          </div>
+          <video id="vcast-live" class="wb-video hidden" autoplay playsinline muted></video>
+          <video id="vcast-player" class="wb-video hidden" controls playsinline></video>
+          <div id="wb-vcast-list" class="msg-list" style="margin-top:0.7rem;"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. NODE HEALTH, SECURITY UTILITIES & SYSTEMD LOGS -->
+    <section class="vault-grid">
+      <div class="left-col">
+        <div class="vcard">
+          <div class="vcard-head">
+            <span>SECURITY &amp; SERVICE MAINTENANCE</span>
+            <span class="muted">Live Actions</span>
+          </div>
+          <div class="compose-box">
+            <div class="notes-bar">
+              <button class="vbtn vbtn-ghost" data-ctrl="restart-desktop" type="button">Restart Desktop (:99)</button>
+              <button class="vbtn vbtn-ghost" data-ctrl="sync-uptime" type="button">Sync Uptime &amp; GitHub</button>
+              <button class="vbtn vbtn-danger" data-ctrl="revoke-admin-vnc" type="button">Revoke Admin VNC</button>
+              <button class="vbtn vbtn-ghost" data-ctrl="revoke-rate-limits" type="button">Clear 429 Lockouts</button>
+              <button class="vbtn vbtn-ghost" data-ctrl="purge-burns" type="button">Purge Expired Burns</button>
+              <button class="vbtn vbtn-danger" data-ctrl="clear-threats" type="button">Clear Threat Log</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="vcard">
+          <div class="vcard-head">
+            <span>LIVE SYSTEMD JOURNAL (READ-ONLY)</span>
+            <div style="display:flex;gap:0.4rem;flex-wrap:wrap;">
+              <button class="vbtn vbtn-gold vbtn-xs log-unit-btn active" data-unit="portfolio-cpp" type="button">portfolio-cpp</button>
+              <button class="vbtn vbtn-ghost vbtn-xs log-unit-btn" data-unit="guava-desktop" type="button">guava-desktop</button>
+              <button class="vbtn vbtn-ghost vbtn-xs log-unit-btn" data-unit="guava-uptime" type="button">guava-uptime</button>
+              <button class="vbtn vbtn-ghost vbtn-xs" id="btn-refresh-logs" type="button">Refresh</button>
+            </div>
+          </div>
+          <div class="compose-box">
+            <pre id="ctrl-journal" class="msg-body" style="background:#08090d;padding:0.75rem;border-radius:8px;border:1px solid rgba(255,255,255,0.1);max-height:300px;overflow:auto;">Loading logs...</pre>
+          </div>
+        </div>
+      </div>
+
+      <div class="side-col">
+        <div class="vcard">
+          <div class="vcard-head">
+            <span>LIVE NODE HEALTH &amp; SERVICES</span>
+            <span class="gold" id="ctrl-health-badge">--</span>
+          </div>
+          <div id="ctrl-metrics" class="timeline-list" style="max-height:none;">Loading telemetry...</div>
+        </div>
+
+        <div class="vcard">
+          <div class="vcard-head">
+            <span>TOP KERNEL TASKS &amp; OPEN PORTS</span>
+            <span class="muted" id="ctrl-ports-count">--</span>
+          </div>
+          <div id="ctrl-procs" class="timeline-list" style="max-height:280px;">Loading tasks...</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 6. DEDICATED CONTROL & VNC API REFERENCE -->
+    <section class="vcard ctrl-workbench" id="api-reference">
+      <div class="vcard-head">
+        <span>CONTROL &amp; VNC API ENDPOINTS (EXTERNAL SCRIPT / BOT READY)</span>
+        <span class="muted">Bearer Token or Cookie Auth</span>
+      </div>
+      <div class="compose-box">
+        <pre class="msg-body ctrl-console" id="ctrl-api-auth-tip">1) Auth: POST /api/control/auth  {"code":"&lt;YOUR_CONTROL_CODE&gt;"}  -> returns {"token":"..."}
+2) Call any API with: Authorization: Bearer &lt;token&gt;  |  Interactive VNC WS: wss://guava.tail5131db.ts.net/websockify-admin?token=&lt;token&gt;</pre>
+        <div id="ctrl-api-docs" class="msg-list">Loading API catalog...</div>
+      </div>
+    </section>
+  </main>
+
+  <script src="/vault/control.js?v=v11"></script>
+</body>
+</html>

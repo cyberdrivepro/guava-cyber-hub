@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="robots" content="noindex, nofollow" />
+  <title>APPS OTA HUB // Multi-App Releases &amp; Updates</title>
+  <link rel="stylesheet" href="/vault/vault.css?v=v11" />
+</head>
+<body>
+  <header class="vault-nav">
+    <div class="vault-brand">
+      <span class="vault-dot"></span>
+      <span>APPS <span class="gold">OTA HUB</span></span>
+      <span class="vault-badge">ALL APPS</span>
+    </div>
+
+    <div class="timer-box" id="timer-box">
+      <span class="timer-label">SESSION EXPIRES IN</span>
+      <strong class="timer-value" id="timer-display">40:00</strong>
+      <div class="timer-track"><div class="timer-fill" id="timer-fill"></div></div>
+      <button class="vbtn vbtn-ghost vbtn-xs" id="btn-vault-extend" type="button">+40m</button>
+    </div>
+
+    <div class="vault-actions">
+      <div class="vault-tabs">
+        <a class="vtab" href="/vault/">Vault Hub</a>
+        <a class="vtab" href="/vault/upload">Upload</a>
+        <a class="vtab" href="/vault/ops">Black Ops</a>
+        <a class="vtab" href="/vault/ghost">Ghost Drop</a>
+        <a class="vtab active" href="/vault/apps">Apps OTA</a>
+        <a class="vtab" href="/vault/control">Control Panel</a>
+      </div>
+      <button class="vbtn vbtn-danger" id="btn-vault-exit" type="button">Destroy Session</button>
+    </div>
+  </header>
+
+  <main class="vault-container">
+    <section class="vault-grid">
+      <!-- LEFT SIDE: ALL APPS LIST + ADD NEW APP -->
+      <div class="side-col">
+        <div class="vcard">
+          <div class="vcard-head">
+            <span>REGISTERED APPS</span>
+            <span class="gold" id="apps-count">0 Apps</span>
+          </div>
+          <div id="apps-list" class="timeline-list" style="max-height:320px;">Loading apps...</div>
+        </div>
+
+        <div class="vcard">
+          <div class="vcard-head">
+            <span>+ ADD NEW APP</span>
+            <span class="muted">Create OTA Channel</span>
+          </div>
+          <div class="compose-box" style="display:flex;flex-direction:column;gap:0.55rem;">
+            <input class="x-input" id="new-app-name" type="text" placeholder="App Name (e.g. Cyber Scanner)" />
+            <input class="x-input" id="new-app-slug" type="text" placeholder="Slug (e.g. cyber-scanner)" />
+            <input class="x-input" id="new-app-pkg" type="text" placeholder="Package ID (e.g. in.cyber.scanner)" />
+            <button class="vbtn vbtn-gold" id="btn-create-app" type="button">Create App Channel</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- RIGHT MAIN WORKSPACE: SELECTED APP OTA RELEASE MANAGER -->
+      <div class="left-col">
+        <div class="vcard">
+          <div class="vcard-head">
+            <span id="sel-app-heading">SELECT AN APP</span>
+            <span class="muted" id="apps-status">Ready</span>
+          </div>
+          <div class="compose-box">
+            <pre class="msg-body ctrl-console" id="sel-manifest-preview">Select an app on the left to upload APK / dataset files and publish OTA updates.</pre>
+
+            <div class="wb-pane-head">
+              <div style="display:flex;gap:0.5rem;align-items:center;flex-wrap:wrap;">
+                <input type="file" id="app-file-input" accept=".apk,.json" />
+                <button class="vbtn vbtn-gold vbtn-xs" id="btn-app-upload" type="button">Upload APK / JSON</button>
+              </div>
+              <span class="muted" id="app-upload-status">Idle</span>
+            </div>
+
+            <div id="app-files-list" class="msg-list" style="margin-bottom:0.9rem;"></div>
+
+            <div class="wb-pane" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(185px,1fr));gap:0.65rem;">
+              <label style="display:flex;flex-direction:column;gap:0.25rem;font-size:0.78rem;">
+                <span>App Name</span>
+                <input class="x-input" id="pub-app-name" type="text" placeholder="Metro Finding" />
+              </label>
+              <label style="display:flex;flex-direction:column;gap:0.25rem;font-size:0.78rem;">
+                <span>Package ID</span>
+                <input class="x-input" id="pub-pkg-id" type="text" placeholder="in.cyber.metrofinding" />
+              </label>
+              <label style="display:flex;flex-direction:column;gap:0.25rem;font-size:0.78rem;">
+                <span>App Version</span>
+                <input class="x-input" id="pub-app-ver" type="text" placeholder="3.3.0" />
+              </label>
+              <label style="display:flex;flex-direction:column;gap:0.25rem;font-size:0.78rem;">
+                <span>Version Code (must be &gt; old)</span>
+                <input class="x-input" id="pub-ver-code" type="number" min="1" placeholder="8" />
+              </label>
+              <label style="display:flex;flex-direction:column;gap:0.25rem;font-size:0.78rem;">
+                <span>Dataset Version</span>
+                <input class="x-input" id="pub-ds-ver" type="text" placeholder="2026-12-29" />
+              </label>
+              <label style="display:flex;flex-direction:column;gap:0.25rem;font-size:0.78rem;">
+                <span>APK Filename</span>
+                <input class="x-input" id="pub-apk-file" type="text" placeholder="app-release.apk" />
+              </label>
+              <label style="display:flex;flex-direction:column;gap:0.25rem;font-size:0.78rem;">
+                <span>Dataset JSON (Optional)</span>
+                <input class="x-input" id="pub-ds-file" type="text" placeholder="data.json" />
+              </label>
+              <label style="display:flex;align-items:center;gap:0.45rem;font-size:0.8rem;margin-top:1.1rem;">
+                <input type="checkbox" id="pub-mandatory" />
+                <span>Mandatory Update</span>
+              </label>
+            </div>
+
+            <textarea id="pub-changelog" placeholder="Release notes / changelog shown to users inside the app..." style="min-height:72px;margin-top:0.65rem;"></textarea>
+
+            <div style="display:flex;justify-content:space-between;align-items:center;gap:0.6rem;flex-wrap:wrap;margin-top:0.6rem;">
+              <div style="display:flex;gap:0.45rem;flex-wrap:wrap;">
+                <button class="vbtn vbtn-ghost vbtn-xs" id="btn-copy-manifest" type="button">Copy Manifest URL</button>
+                <button class="vbtn vbtn-ghost vbtn-xs" id="btn-copy-apk" type="button">Copy Latest APK URL</button>
+                <button class="vbtn vbtn-danger vbtn-xs hidden" id="btn-delete-app" type="button">Delete App</button>
+              </div>
+              <button class="vbtn vbtn-gold" id="btn-app-publish" type="button">Publish OTA Update</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script src="/vault/apps.js?v=v11"></script>
+</body>
+</html>
